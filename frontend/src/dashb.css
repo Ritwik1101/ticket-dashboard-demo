@@ -1,0 +1,185 @@
+/* ===========================
+   DASHBOARD LAYOUT
+   =========================== */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  background: #f5f7fb;
+  color: #333;
+  font-family: "Inter", sans-serif;
+}
+
+/* ===========================
+   SIDEBAR
+   =========================== */
+.sidebar {
+  width: 300px;
+  background: #ffffff;
+  border-right: 1px solid #e4e4e4;
+  padding: 1rem;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h4 {
+  margin-top: 1.2rem;
+  font-size: 1.1rem;
+  color: #444;
+  border-top: 1px solid #eee;
+  padding-top: 0.8rem;
+}
+
+.activity-list {
+  margin-top: 0.8rem;
+  list-style: none;
+  padding: 0;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.activity-list li {
+  background: #f7f8fa;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: #444;
+}
+
+/* ===========================
+   MAIN CONTENT
+   =========================== */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+
+/* ===========================
+   HEADER + SUPER BUTTON
+   =========================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.header h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.super-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  font-weight: 500;
+}
+
+.super-btn:hover {
+  background: #125ca1;
+}
+
+/* ===========================
+   TICKET INPUT
+   =========================== */
+.ticket-input {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.ticket-input input {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.ticket-input input:focus {
+  border-color: #1976d2;
+}
+
+.ticket-input button {
+  background: #1976d2;
+  border: none;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.ticket-input button:hover {
+  background: #125ca1;
+}
+
+/* ===========================
+   TICKET LIST + DRAGGABLE
+   =========================== */
+.ticket-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ticket {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.07);
+  padding: 0.8rem 1rem;
+  width: 220px;
+  cursor: grab;
+  transition: all 0.2s ease;
+}
+
+.ticket:hover {
+  transform: translateY(-2px);
+}
+
+.ticket input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+  font-weight: 500;
+  color: #222;
+}
+
+.ticket button {
+  background: #43a047;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  margin-top: 0.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.ticket button:hover {
+  background: #2e7d32;
+}
+
+.ticket small {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #666;
+}

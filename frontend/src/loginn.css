@@ -1,0 +1,109 @@
+/* ===============================
+   LOGIN PAGE DESIGN
+   =============================== */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  font-family: "Inter", sans-serif;
+}
+
+/* ===============================
+   CARD STYLING
+   =============================== */
+.login-card {
+  background: #ffffff;
+  padding: 2.5rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-4px);
+}
+
+.login-card h2 {
+  color: #1976d2;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.login-card p {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ===============================
+   INPUT STYLING
+   =============================== */
+.login-card input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.login-card input:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 4px rgba(25, 118, 210, 0.3);
+}
+
+/* ===============================
+   BUTTON STYLING
+   =============================== */
+.login-card button {
+  margin-top: 1rem;
+  width: 100%;
+  background: #1976d2;
+  border: none;
+  color: white;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.login-card button:hover {
+  background: #125ca1;
+}
+
+/* ===============================
+   SMALL TEXTS
+   =============================== */
+.demo-note {
+  display: block;
+  margin-top: 1rem;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* ===============================
+   SUCCESS BOX
+   =============================== */
+.success-box {
+  color: #2e7d32;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+databases
+pydantic
+passlib[bcrypt]
+aiosmtplib
+python-jose
+pydantic[email]
