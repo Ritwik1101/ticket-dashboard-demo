@@ -11,14 +11,14 @@ export default function Login() {
 
   const requestOtp = async () => {
     if (!email) return alert("Please enter your email");
-    const r = await axios.post("http://localhost:8000/auth/request-otp", { email });
+    const r = await axios.post("https://ticket-dashboard-demo.onrender.com/auth/request-otp", { email });
     alert("Demo OTP: " + r.data.otp + "\n(Also printed in backend logs)");
     setStep(1);
   };
 
   const verify = async () => {
     if (!otp) return alert("Please enter the OTP");
-    const r = await axios.post("http://localhost:8000/auth/verify", { email, otp });
+    const r = await axios.post("https://ticket-dashboard-demo.onrender.com/auth/verify", { email, otp });
     setEmailStore(email);
     setStep(2);
   };

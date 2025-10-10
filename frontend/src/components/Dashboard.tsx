@@ -16,14 +16,14 @@ export default function Dashboard() {
 
   // fetch tickets
   const fetchTickets = async (projectId: number) => {
-    const r = await axios.get(`http://localhost:8000/projects/${projectId}/tickets`);
+    const r = await axios.get(`https://ticket-dashboard-demo.onrender.com/projects/${projectId}/tickets`);
     setTickets(r.data);
   };
 
   // create ticket
   const createTicket = async () => {
     if (!selProject || !title) return;
-    await axios.post(`http://localhost:8000/projects/${selProject}/tickets`, {
+    await axios.post(`https://ticket-dashboard-demo.onrender.com/projects/${selProject}/tickets`, {
       title,
       description: "",
     });
@@ -33,7 +33,7 @@ export default function Dashboard() {
 
   // update ticket
   const updateTicket = async (t: any) => {
-    await axios.put(`http://localhost:8000/tickets/${t.id}`, {
+    await axios.put(`https://ticket-dashboard-demo.onrender.com/tickets/${t.id}`, {
       title: t.title,
       description: t.description,
       status: t.status,
@@ -45,7 +45,7 @@ export default function Dashboard() {
   // WebSocket connect
   useEffect(() => {
     if (!email) return;
-    const ws = new WebSocket("ws://localhost:8000/ws/" + encodeURIComponent(email));
+    const ws = new WebSocket("wss://ticket-dashboard-demo.onrender.com/ws" + encodeURIComponent(email));
     ws.onopen = () => console.log("WebSocket connected");
     ws.onmessage = (ev) => {
       try {
@@ -74,7 +74,7 @@ export default function Dashboard() {
     setTickets(reordered);
     // update order
     reordered.forEach((t, idx) => (t.order = idx));
-    await axios.put(`http://localhost:8000/tickets/${moved.id}`, moved);
+    await axios.put(`https://ticket-dashboard-demo.onrender.com/tickets/${moved.id}`, moved);
   };
 
   return (
