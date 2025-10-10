@@ -14,68 +14,69 @@ export default function Dashboard() {
   const pushActivity = useStore((s) => s.pushActivity);
   const showUserInfo = useStore((s) => s.showUserInfo);
 
-  // fetch tickets
-  const fetchTickets = async (projectId: number) => {
-    const r = await axios.get(`https://ticket-dashboard-demo.onrender.com/projects/${projectId}/tickets`);
-    setTickets(r.data);
+// fetch tickets
+const fetchTickets = async (projectId: number) => {
+  const r = await axios.get(`https://ticket-dashboard-demo.onrender.com/api/projects/${projectId}/tickets`);
+  setTickets(r.data);
+};
+
+// create ticket
+const createTicket = async () => {
+  if (!selProject || !title) return;
+  await axios.post(`https://ticket-dashboard-demo.onrender.com/api/projects/${selProject}/tickets`, {
+    title,
+    description: "",
+  });
+  setTitle("");
+  fetchTickets(selProject);
+};
+
+// update ticket
+const updateTicket = async (t: any) => {
+  await axios.put(`https://ticket-dashboard-demo.onrender.com/api/tickets/${t.id}`, {
+    title: t.title,
+    description: t.description,
+    status: t.status,
+    order: t.order,
+  });
+  fetchTickets(selProject!);
+};
+
+// WebSocket connect
+useEffect(() => {
+  if (!email) return;
+  const ws = new WebSocket("wss://ticket-dashboard-demo.onrender.com/ws/" + encodeURIComponent(email));
+  ws.onopen = () => console.log("WebSocket connected");
+  ws.onmessage = (ev) => {
+    try {
+      const data = JSON.parse(ev.data);
+      pushActivity(data);
+    } catch (e) {
+      console.error(e);
+    }
   };
+  wsRef.current = ws;
+  return () => ws.close();
+}, [email]);
 
-  // create ticket
-  const createTicket = async () => {
-    if (!selProject || !title) return;
-    await axios.post(`https://ticket-dashboard-demo.onrender.com/projects/${selProject}/tickets`, {
-      title,
-      description: "",
-    });
-    setTitle("");
-    fetchTickets(selProject);
-  };
+// load project tickets
+useEffect(() => {
+  if (!selProject) return;
+  fetchTickets(selProject);
+}, [selProject]);
 
-  // update ticket
-  const updateTicket = async (t: any) => {
-    await axios.put(`https://ticket-dashboard-demo.onrender.com/tickets/${t.id}`, {
-      title: t.title,
-      description: t.description,
-      status: t.status,
-      order: t.order,
-    });
-    fetchTickets(selProject!);
-  };
+// handle drag
+const handleDragEnd = async (result: DropResult) => {
+  if (!result.destination) return;
+  const reordered = Array.from(tickets);
+  const [moved] = reordered.splice(result.source.index, 1);
+  reordered.splice(result.destination.index, 0, moved);
+  setTickets(reordered);
+  // update order
+  reordered.forEach((t, idx) => (t.order = idx));
+  await axios.put(`https://ticket-dashboard-demo.onrender.com/api/tickets/${moved.id}`, moved);
+};
 
-  // WebSocket connect
-  useEffect(() => {
-    if (!email) return;
-    const ws = new WebSocket("wss://ticket-dashboard-demo.onrender.com/ws" + encodeURIComponent(email));
-    ws.onopen = () => console.log("WebSocket connected");
-    ws.onmessage = (ev) => {
-      try {
-        const data = JSON.parse(ev.data);
-        pushActivity(data);
-      } catch (e) {
-        console.error(e);
-      }
-    };
-    wsRef.current = ws;
-    return () => ws.close();
-  }, [email]);
-
-  // load project tickets
-  useEffect(() => {
-    if (!selProject) return;
-    fetchTickets(selProject);
-  }, [selProject]);
-
-  // handle drag
-  const handleDragEnd = async (result: DropResult) => {
-    if (!result.destination) return;
-    const reordered = Array.from(tickets);
-    const [moved] = reordered.splice(result.source.index, 1);
-    reordered.splice(result.destination.index, 0, moved);
-    setTickets(reordered);
-    // update order
-    reordered.forEach((t, idx) => (t.order = idx));
-    await axios.put(`https://ticket-dashboard-demo.onrender.com/tickets/${moved.id}`, moved);
-  };
 
   return (
     <div className="dashboard-container">

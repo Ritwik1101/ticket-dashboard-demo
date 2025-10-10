@@ -6,13 +6,13 @@ export default function Projects({onSelect}:{onSelect?:(id:number)=>void}){
   const [projects, setProjects] = useState<any[]>([])
   const [name, setName] = useState('')
   const fetch = async ()=> {
-    const r = await axios.get('https://ticket-dashboard-demo.onrender.com/projects')
+    const r = await axios.get('https://ticket-dashboard-demo.onrender.com/api/projects')
     setProjects(r.data)
   }
   useEffect(()=>{ fetch() },[])
   const create = async ()=>{
     if(!name) return
-    await axios.post('https://ticket-dashboard-demo.onrender.com/projects',{name, description: ''})
+    await axios.post('https://ticket-dashboard-demo.onrender.com/api/projects',{name, description: ''})
     setName(''); fetch()
   }
   return (
